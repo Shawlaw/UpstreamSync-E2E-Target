@@ -1,0 +1,25 @@
+# UpstreamSync configuration — end-to-end acceptance target (test data only).
+#
+#   repository       this repository: the test issues and the `upstream-state` ledger live here
+#   scan_owner       cloud: the scan runs inside GitHub Actions through the reusable workflow
+#   execution_owner  local: a local consumer on the operator's machine may claim the tasks
+#   state_mode       remote: the ledger is the `upstream-state` document, so state survives
+#                    across runners; an apply run needs the `STATE_TOKEN` repository secret
+#   baseline         head: the first scan pins the current upstream head and creates no history
+#                    task; later commits, tags and advisories become tasks
+schema_version = "1.0.0"
+repository = "Shawlaw/UpstreamSync-E2E-Target"
+scan_owner = "cloud"
+execution_owner = "local"
+priority = "P3"
+state_mode = "remote"
+
+[watch]
+interval_hours = 6
+
+[[upstream]]
+id = "e2e-upstream"
+repository = "Shawlaw/UpstreamSync-E2E-Upstream"
+ref = "refs/heads/main"
+track = ["commits", "releases", "security"]
+baseline = "head"

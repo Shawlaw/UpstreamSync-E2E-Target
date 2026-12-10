@@ -1,0 +1,46 @@
+# UpstreamSync end-to-end caller (test target only).
+#
+# Calls the reusable workflow at a pinned commit SHA. A caller must use its own concurrency
+# group and never the called workflow's `upstream-sync-watch-<owner/repo>` group.
+name: upstream-sync e2e
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run reads and plans; apply also creates issues and writes the ledger"
+        required: true
+        type: choice
+        options: ["dry-run", "apply"]
+        default: "dry-run"
+      tool_ref:
+        description: "Full 40-character commit SHA of Shawlaw/UpstreamSync to install and pin"
+        required: true
+        type: string
+      verbose:
+        description: "Print upstream names and the full error detail in the log"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "upstream-sync-${{ github.repository }}"
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: upstream scan (e2e)
+    permissions:
+      contents: read
+      issues: write
+    uses: Shawlaw/UpstreamSync/.github/workflows/watch.yml@d0edb05d303765cf2f8adfd1ed82f7c28c578a03
+    with:
+      config_path: upstream-sync.toml
+      mode: ${{ inputs.mode }}
+      tool_ref: "${{ inputs.tool_ref }}"
+      verbose: ${{ inputs.verbose }}
+    secrets:
+      state_token: ${{ secrets.STATE_TOKEN }}
