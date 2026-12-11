@@ -9,7 +9,7 @@ here are disposable.
 - `upstream-sync.toml` configures the scanner: a cloud scan owner, a local execution owner
   and the remote ledger (`state_mode = "remote"`)
 - `.github/workflows/e2e-scan.yml` is a manual caller of the reusable workflow
-  `Shawlaw/UpstreamSync/.github/workflows/watch.yml`, pinned to commit `28971db34a2ed86bf58eab5ad6b0a35b4c21cec7`
+  `Shawlaw/UpstreamSync/.github/workflows/watch.yml`, pinned to commit `f3ea84228a2ba46ccf29b5232041e8c1abf626ab`
 
 The configuration and the workflow are rendered from `e2e/target/*.tmpl`; edit those
 templates, not this repository, and re-run `e2e/e2e.py prepare`.

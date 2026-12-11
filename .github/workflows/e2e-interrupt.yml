@@ -94,11 +94,11 @@ jobs:
           code=0
           timeout -s KILL "${kill_seconds}s" python -m upstream_sync scan --config upstream-sync.toml --apply --json > "$report" 2> "$stderr_file" || code=$?
           end="$(date +%s%3N)"
-          echo "interrupted scan: exit code $code after $((end - start)) ms (137 = killed by the timer)"
+          echo "interrupted scan: exit code $code after $((end - start)) ms (124/137 = killed by the timer)"
           if [ -s "$report" ]; then
             echo "report bytes: $(wc -c < "$report")"
             # The CLI's JSON error envelope names the exit class and the reason (a lease
-            # conflict, a policy refusal, ...); it carries no credential.  Only a small
+            # conflict, a policy refusal, ...); it carries no credentials. Only a small
             # envelope is printed - a full success report stays in the file.
             if [ "$(wc -c < "$report")" -lt 2000 ]; then
               echo "report: $(cat "$report")"

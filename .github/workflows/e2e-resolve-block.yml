@@ -1,5 +1,7 @@
 # UpstreamSync end-to-end OPERATOR ACTION (test target only).
 #
+# Rendered by `e2e/e2e.py prepare` from `e2e/target/e2e-resolve-block.yml.tmpl`.
+#
 # The scanner blocks a stream when the outcome of an issue create is unknown
 # (`create-outcome-unknown`): a killed scan, for example.  The product never resends blindly;
 # a named operator must resolve the block explicitly through the audited ledger API
@@ -46,8 +48,9 @@ concurrency:
 
 jobs:
   resolve:
-    name: operator action on the test ledger
+    name: operator action on the test ledger (Shawlaw/UpstreamSync-E2E-Target)
     runs-on: ubuntu-latest
+    # Resolving a ledger block writes only the upstream-state ref; it never writes an issue.
     permissions:
       contents: read
     steps:
