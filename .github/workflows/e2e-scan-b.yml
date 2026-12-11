@@ -45,7 +45,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: Shawlaw/UpstreamSync/.github/workflows/watch.yml@28971db34a2ed86bf58eab5ad6b0a35b4c21cec7
+    uses: Shawlaw/UpstreamSync/.github/workflows/watch.yml@f3ea84228a2ba46ccf29b5232041e8c1abf626ab
     with:
       config_path: upstream-sync.toml
       mode: ${{ inputs.mode }}
