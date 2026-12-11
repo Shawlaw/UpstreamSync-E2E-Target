@@ -1,24 +1,28 @@
-# UpstreamSync end-to-end caller (test target only).
-#
-# Calls the reusable workflow at a pinned commit SHA. A caller must use its own concurrency
-# group and never the called workflow's `upstream-sync-watch-<owner/repo>` group.
-name: upstream-sync e2e
+name: e2e-scan
 
+# Manual caller of the reusable UpstreamSync scan workflow, used only by the two dedicated
+# end-to-end test repositories. Rendered by `e2e/e2e.py prepare` from
+# `e2e/target/e2e-scan.yml.tmpl`.
+#
+# The pinned SHA below is the tool commit the acceptance is run against: the reusable
+# workflow installs that exact commit, so the code cannot drift between runs.
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry-run reads and plans; apply also creates issues and writes the ledger"
-        required: true
+        description: "dry-run plans with read-only API calls; apply writes issues and advances the ledger."
+        required: false
         type: choice
-        options: ["dry-run", "apply"]
         default: "dry-run"
+        options:
+          - dry-run
+          - apply
       tool_ref:
-        description: "Full 40-character commit SHA of Shawlaw/UpstreamSync to install and pin"
+        description: "Full 40-character commit SHA of Shawlaw/UpstreamSync to install."
         required: true
         type: string
       verbose:
-        description: "Print upstream names and the full error detail in the log"
+        description: "Print the full scan report instead of only the summary counts."
         required: false
         type: boolean
         default: false
@@ -26,13 +30,18 @@ on:
 permissions:
   contents: read
 
+# The caller serialises its own runs with `upstream-sync-<owner/repo>`; it must not reuse
+# the called workflow's group (`upstream-sync-watch-<owner/repo>`), which GitHub cancels as
+# a top-level/called-workflow concurrency deadlock before any job record exists.
 concurrency:
   group: "upstream-sync-${{ github.repository }}"
   cancel-in-progress: false
 
 jobs:
   scan:
-    name: upstream scan (e2e)
+    name: upstream-sync (Shawlaw/UpstreamSync-E2E-Target)
+    # The caller job's permissions are the upper bound for the called workflow; only the
+    # called apply job grants itself `issues: write`.
     permissions:
       contents: read
       issues: write

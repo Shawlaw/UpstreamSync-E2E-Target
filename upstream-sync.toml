@@ -1,17 +1,19 @@
-# UpstreamSync configuration — end-to-end acceptance target (test data only).
+# UpstreamSync configuration — end-to-end target (dedicated test data).
 #
-#   repository       this repository: the test issues and the `upstream-state` ledger live here
-#   scan_owner       cloud: the scan runs inside GitHub Actions through the reusable workflow
-#   execution_owner  local: a local consumer on the operator's machine may claim the tasks
-#   state_mode       remote: the ledger is the `upstream-state` document, so state survives
-#                    across runners; an apply run needs the `STATE_TOKEN` repository secret
-#   baseline         head: the first scan pins the current upstream head and creates no history
-#                    task; later commits, tags and advisories become tasks
+# Rendered by `e2e/e2e.py prepare` from `e2e/target/upstream-sync.toml.tmpl`; edit the
+# template, not the repository.
+#
+#   repository       this dedicated test repository receives the contract issues
+#   scan_owner       cloud: the scan runs in GitHub Actions (the reusable workflow)
+#   execution_owner  local: the example local consumer may claim the queue
+#   state_mode       remote: the ledger lives on the dedicated upstream-state ref
+#   baseline         head: the first scan pins the observed head instead of turning the
+#                    whole upstream history into tasks
 schema_version = "1.0.0"
 repository = "Shawlaw/UpstreamSync-E2E-Target"
 scan_owner = "cloud"
 execution_owner = "local"
-priority = "P3"
+priority = "P2"
 state_mode = "remote"
 
 [watch]
