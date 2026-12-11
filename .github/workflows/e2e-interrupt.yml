@@ -97,6 +97,14 @@ jobs:
           echo "interrupted scan: exit code $code after $((end - start)) ms (137 = killed by the timer)"
           if [ -s "$report" ]; then
             echo "report bytes: $(wc -c < "$report")"
+            # The CLI's JSON error envelope names the exit class and the reason (a lease
+            # conflict, a policy refusal, ...); it carries no credential.  Only a small
+            # envelope is printed - a full success report stays in the file.
+            if [ "$(wc -c < "$report")" -lt 2000 ]; then
+              echo "report: $(cat "$report")"
+            else
+              echo 'report: (a full scan report; see the file on the runner)'
+            fi
           else
             echo "report: empty (the process was killed before it could write one)"
           fi
